@@ -52,9 +52,10 @@ The hostname is automatically detected using `scutil --get LocalHostName` and mu
 
 The root `flake.nix` defines:
 - **Inputs**: nixpkgs (unstable), home-manager, nix-index-database, NUR, and `emacs-nixpkgs` (a separately pinned nixpkgs used only to build Emacs, so routine updates don't trigger an Emacs rebuild)
-- **System support**: Only `aarch64-darwin` (Apple Silicon Macs)
+- **System support**: `aarch64-darwin` (Apple Silicon Macs) and `x86_64-linux` (NixOS)
 - **Home configurations**: Per-hostname entries (currently `asm-mbp-14` and `asm-mba-13`), each built via the `mkHomeConfiguration` helper
 - **Config options**: `allowUnfree = true` and `input-fonts.acceptLicense = true`
+- **NixOS configurations**: `asm-carbon` (ThinkPad X1 Carbon 6th gen), built via `mkNixosConfiguration`, which runs home-manager as a NixOS module with the same host modules (one `nixos-rebuild` covers system + home). System config lives in `hosts/<hostname>/configuration.nix` alongside the machine's `hardware-configuration.nix`
 
 Each `homeConfigurations.<hostname>` entry points at `./hosts/<hostname>`. The `mkHomeConfiguration` helper also wires in `nix-index-database` (for `comma`) and passes NUR packages and the pinned Emacs package set via `extraSpecialArgs.nur` and `extraSpecialArgs.emacsPkgs`.
 

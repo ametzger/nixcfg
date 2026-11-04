@@ -25,6 +25,10 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -34,10 +38,11 @@
     , nix-index-database
       # , claude-code
     , nur
+    , nixos-hardware
     , ...
     }:
     let
-      supportedSystems = [ "aarch64-darwin" ];
+      supportedSystems = [ "aarch64-darwin" "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
       nixpkgsConfig = {
@@ -84,6 +89,28 @@
             emacsPkgs = emacsPkgs."${system}";
           };
         };
+
+      # home-manager runs as a NixOS module here, so one `nixos-rebuild` covers system + home
+      mkNixosConfiguration = hostname: system:
+        let
+          hm = mkHomeConfiguration hostname system;
+        in
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit nixos-hardware; };
+          modules = [
+            ./hosts/${hostname}/configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+              nixpkgs.pkgs = hm.pkgs;
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = hm.extraSpecialArgs;
+                users.asm.imports = hm.modules;
+              };
+            }
+          ];
+        };
     in
     {
       formatter = forAllSystems (system: pkgs."${system}".nixpkgs-fmt);
@@ -91,6 +118,10 @@
       homeConfigurations = {
         "asm-mbp-14" = home-manager.lib.homeManagerConfiguration (mkHomeConfiguration "asm-mbp-14" "aarch64-darwin");
         "asm-mba-13" = home-manager.lib.homeManagerConfiguration (mkHomeConfiguration "asm-mba-13" "aarch64-darwin");
+      };
+
+      nixosConfigurations = {
+        "asm-carbon" = mkNixosConfiguration "asm-carbon" "x86_64-linux";
       };
 
       # export this so that `nix run` can use this flake as a registry for stability with HM packages

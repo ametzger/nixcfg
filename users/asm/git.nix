@@ -46,7 +46,7 @@
       github = { user = "ametzger"; };
       gitlab = { user = "ametzger"; };
 
-      credential = { helper = "osxkeychain"; };
+      credential = { helper = if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "${pkgs.gitFull}/bin/git-credential-libsecret"; };
       push = { default = "simple"; };
       color = { ui = "auto"; };
       log = { decorate = "true"; };

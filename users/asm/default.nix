@@ -1,11 +1,11 @@
-{ lib, ... }:
+{ pkgs, lib, ... }:
 let
   username = "asm";
 in
 {
   home = {
     username = "${username}";
-    homeDirectory = lib.mkForce "/Users/${username}";
+    homeDirectory = lib.mkForce (if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}");
     stateVersion = "23.05";
   };
 

@@ -15,7 +15,9 @@ in
     # Built from a separately-pinned nixpkgs (`emacsPkgs`) so this from-source
     # build only happens when that pin is bumped (`just update-emacs`), not on
     # every routine `nixpkgs` update. The patches + icon defeat the binary cache.
-    package = emacsPkgs.emacs30.overrideAttrs (oldAttrs: {
+    # On Linux, use the stock (cached) Wayland build; the patches are macOS-only.
+    package = if !pkgs.stdenv.hostPlatform.isDarwin then emacsPkgs.emacs30-pgtk else
+    emacsPkgs.emacs30.overrideAttrs (oldAttrs: {
       # Patches to make this equivalent to emacs-plus brew package
       patches =
         (oldAttrs.patches or [ ])

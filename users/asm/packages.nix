@@ -57,7 +57,6 @@ in
       pipx
       # ruff-lsp
     ]))
-    reattach-to-user-namespace
     redis
     ripgrep
     ruby
@@ -78,6 +77,7 @@ in
     zsh
   ] ++ (lib.optionals (pkgs.stdenv.hostPlatform.isDarwin) [
     iterm2
+    reattach-to-user-namespace
   ]) ++ (lib.optionals (pkgs.stdenv.hostPlatform.isDarwin && pkgs.stdenv.hostPlatform.isAarch64) [
     displayplacer
     rectangle
