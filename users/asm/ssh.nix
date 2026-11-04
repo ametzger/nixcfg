@@ -1,10 +1,10 @@
-{
+{ pkgs, lib, ... }: {
   programs.ssh = {
     enable = true;
 
     enableDefaultConfig = false;
 
-    extraConfig = ''
+    extraConfig = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
       UseKeychain yes
     '';
 

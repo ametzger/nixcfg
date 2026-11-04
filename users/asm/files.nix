@@ -1,6 +1,10 @@
 { pkgs
 , ...
-}: {
+}:
+let
+  appSupport = if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support" else ".config";
+in
+{
   home.file.bin = {
     source = ./scripts;
     recursive = true;
@@ -26,6 +30,6 @@
   home.file.".ripgreprc".source = ./etc/ripgreprc;
   home.file.".spacemacs".source = ./etc/spacemacs;
   home.file.".config/mise/config.toml".source = ./etc/mise-config.toml;
-  home.file."Library/Application\ Support/pdm/config.toml".source = ./etc/pdm.toml;
-  home.file."Library/Application Support/qmk/qmk.ini".source = ./etc/qmk.ini;
+  home.file."${appSupport}/pdm/config.toml".source = ./etc/pdm.toml;
+  home.file."${appSupport}/qmk/qmk.ini".source = ./etc/qmk.ini;
 }

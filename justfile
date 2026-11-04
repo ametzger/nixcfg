@@ -1,6 +1,6 @@
 # HACK(asm,2023-11-08): use `scutil` here to avoid having to deal with dynamic local hostnames
 # (e.g. those set by the AWS reverse IP thing)
-HOSTNAME := `scutil --get LocalHostName`
+HOSTNAME := if os() == "macos" { `scutil --get LocalHostName` } else { `hostname` }
 
 # list available tasks
 help:
@@ -10,14 +10,29 @@ help:
     @echo "  HOSTNAME: ${HOSTNAME}"
 
 # run a home-manager build for the current host
+[macos]
 build:
     @echo "Building ${HOSTNAME}"
     nix build .#homeConfigurations.${HOSTNAME}.activationPackage
 
 # activate the current home-manager generation
+[macos]
 activate:
     @echo "Home-manager switching ${HOSTNAME}"
     ./result/activate
+
+# run a NixOS (system + home-manager) build for the current host
+[linux]
+build:
+    @echo "Building ${HOSTNAME}"
+    nixos-rebuild build --flake .#${HOSTNAME}
+
+# activate the current NixOS generation
+[linux]
+activate:
+    @echo "NixOS switching ${HOSTNAME}"
+    sudo nix-env -p /nix/var/nix/profiles/system --set ./result
+    sudo ./result/bin/switch-to-configuration switch
 
 alias home := switch
 
@@ -35,7 +50,7 @@ history:
 
 # update nixpkgs (and its followers) without bumping the pinned Emacs
 update:
-    nix flake update nixpkgs home-manager nix-index-database nur
+    nix flake update nixpkgs home-manager nix-index-database nur nixos-hardware
 
 # bump the separately-pinned Emacs nixpkgs (triggers a from-source Emacs rebuild)
 update-emacs:
