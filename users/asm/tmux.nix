@@ -145,6 +145,7 @@
       setw -g window-status-activity-style fg="''${thm_fg}",bg="''${thm_bg}",none
       setw -g window-status-separator ""
       setw -g window-status-style fg="''${thm_fg}",bg="''${thm_bg}",none
+      setw -g window-status-current-style fg="''${thm_fg}",bg="''${thm_bg}",none
 
       set -g status-left ""
       set -g status-right "#[bg=$thm_gray]#{?client_prefix,#[bg=$thm_red],#[bg=$thm_green]}#[fg=$thm_bg] #S #[fg=$thm_fg,bg=$thm_gray]"
