@@ -22,7 +22,7 @@ in
     awscli2
     black
     # claude-code
-    coreutils
+    # coreutils
     curl
     delta
     # detect-secrets
@@ -36,7 +36,7 @@ in
     functiontrace-server
     gh
     gnupg
-    gnused
+    # gnused
     httpie
     hyperfine
     jq
