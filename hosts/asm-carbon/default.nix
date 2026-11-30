@@ -4,10 +4,9 @@
     ../../users/asm
   ];
 
-  # pick up fonts installed via home.packages
   fonts.fontconfig.enable = true;
 
-  # without this some apps can't find the cursor theme and draw a grey box
+  # HACK(asm,2026-11-30): without this some apps can't find the cursor theme and draw a grey box
   home.pointerCursor = {
     enable = true;
     package = pkgs.adwaita-icon-theme;

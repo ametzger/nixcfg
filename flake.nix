@@ -90,7 +90,6 @@
           };
         };
 
-      # home-manager runs as a NixOS module here, so one `nixos-rebuild` covers system + home
       mkNixosConfiguration = hostname: system:
         let
           hm = mkHomeConfiguration hostname system;
