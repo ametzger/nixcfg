@@ -1113,10 +1113,9 @@ in
         command = [ "lsp" "lsp-deferred" ];
         init = ''
           (setq lsp-keymap-prefix "C-c l"
-                lsp-ruff-lsp-ruff-path (expand-file-name "~/.nix-profile/bin/ruff-lsp")
-                lsp-ruff-ruff-args '("--preview")
+                lsp-enable-file-watchers nil
                 lsp-terraform-server (expand-file-name "~/.nix-profile/bin/terraform-lsp")
-                lsp-disabled-clients '(tfls semgrep-ls)
+                lsp-disabled-clients '(tfls semgrep-ls ruff)
                 lsp-nix-nil-server-path (expand-file-name "~/.nix-profile/bin/nil")
                 lsp-elixir-server-command (list (expand-file-name "~/.nix-profile/bin/elixir-ls"))
                 lsp-terraform-ls-prefill-required-fields t)
@@ -1148,6 +1147,7 @@ in
       lsp-pyright = {
         enable = true;
         after = [ "lsp-mode" ];
+        init = "(setq lsp-pyright-multi-root nil)";
         hook = [
           ''(python-mode . (lambda ()
                                     (require 'lsp-pyright)
@@ -1210,15 +1210,6 @@ in
             (subword-mode +1)
             (setq indent-tabs-mode nil))
         '';
-      };
-
-      blacken = {
-        enable = true;
-        hook = [ "(python-mode . blacken-mode)" ];
-        bindLocal.python-mode-map = {
-          "C-c C-b" = "blacken-buffer";
-        };
-        config = "(setq blacken-executable \"~/.local/bin/black\")";
       };
 
       py-isort = {
@@ -1327,6 +1318,13 @@ in
               (apply original-fun args)))
           (advice-add '+elixir-format-region :around #'+set-default-directory-to-mix-project-root)
           (add-hook 'elixir-mode-hook #'+elixir-format-on-save-mode)
+
+          (reformatter-define +ruff-format
+            :program (expand-file-name "~/.nix-profile/bin/ruff")
+            :args (list "format" "--force-exclude" "--stdin-filename" (or (buffer-file-name) input-file) "-"))
+          (add-hook 'python-mode-hook #'+ruff-format-on-save-mode)
+          (with-eval-after-load 'python
+            (bind-key "C-c C-b" #'+ruff-format-buffer python-mode-map))
         '';
       };
 

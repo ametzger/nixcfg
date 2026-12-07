@@ -39,6 +39,7 @@ in
     # gnused
     httpie
     hyperfine
+    isort
     jq
     just
     mise
@@ -60,7 +61,7 @@ in
     redis
     ripgrep
     ruby
-    # ruff
+    ruff
     shellcheck
     socat
     sops

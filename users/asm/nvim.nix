@@ -194,7 +194,18 @@
       vim.cmd([[let g:terraform_align=1]])
 
       -- python
-      vim.cmd [[autocmd BufWritePost *.py silent! !~/.local/bin/black --quiet <afile>]]
+      vim.api.nvim_create_autocmd('BufWritePre', {
+        pattern = '*.py',
+        callback = function(args)
+          local lines = vim.api.nvim_buf_get_lines(args.buf, 0, -1, false)
+          local out = vim.fn.systemlist({ '${pkgs.ruff}/bin/ruff', 'format', '--force-exclude', '--stdin-filename', vim.api.nvim_buf_get_name(args.buf), '-' }, lines)
+          if vim.v.shell_error == 0 and not vim.deep_equal(out, lines) then
+            local view = vim.fn.winsaveview()
+            vim.api.nvim_buf_set_lines(args.buf, 0, -1, false, out)
+            vim.fn.winrestview(view)
+          end
+        end,
+      })
 
       -- lsp
       -- `on_attach` callback will be called after a language server
