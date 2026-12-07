@@ -40,6 +40,7 @@ All commands are managed through `just` (see `justfile`):
 - **Update Emacs pin**: `just update-emacs` - Bumps `emacs-nixpkgs` (triggers a from-source Emacs rebuild)
 - **Update everything**: `just update-all` - `nix flake update`
 - **Clean up**: `just gc` - Garbage collects old profiles and store paths (7+ days old)
+- **Tune Nix store volume (macOS)**: `just tune-store` - Disables fseventsd logging, Time Machine and Spotlight on `/nix` (needs `sudo`; idempotent)
 - **Format code**: `just fmt` - Formats Nix files using `nix fmt` (nixpkgs-fmt)
 - **Debug build**: `just debug` - Builds with `--show-trace --verbose`
 - **Clean artifacts**: `just clean` - Removes `result` symlink

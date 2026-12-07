@@ -65,6 +65,16 @@ gc:
     sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d
     sudo nix store gc --debug
 
+# keep fseventsd, Time Machine and Spotlight off the /nix volume (idempotent)
+[macos]
+tune-store:
+    sudo mkdir -p /nix/.fseventsd
+    sudo touch /nix/.fseventsd/no_log
+    sudo tmutil addexclusion -v /nix
+    -sudo mdutil -i off -d /nix
+    tmutil isexcluded /nix
+    -mdutil -s /nix
+
 # format files
 fmt:
     nix fmt
