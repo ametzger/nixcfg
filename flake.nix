@@ -13,10 +13,6 @@
       url = "github:Mic92/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # claude-code = {
-    #   url = "github:sadjow/claude-code-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     nur = {
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,7 +28,6 @@
     , emacs-nixpkgs
     , home-manager
     , nix-index-database
-      # , claude-code
     , nur
     , nixos-hardware
     , ...
@@ -51,7 +46,6 @@
         import nixpkgs {
           inherit system;
           config = nixpkgsConfig;
-          # overlays = [ claude-code.overlays.default ];
         }
       );
 

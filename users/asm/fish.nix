@@ -3,10 +3,6 @@
     enable = true;
 
     functions = {
-      bu = ''
-        brew update
-        brew upgrade
-      '';
       sudo = ''
         if test "$argv" = !!
             eval command sudo $history[1]

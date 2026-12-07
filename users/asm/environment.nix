@@ -23,7 +23,6 @@
     CLICOLOR = "true";
     DIRENV_LOG_FORMAT = "";
     DOCKER_BUILDKIT = "1";
-    DOCKER_SCAN_SUGGEST = "false";
     DOTNET_CLI_TELEMETRY_OPTOUT = "true";
     EDITOR = "nvim";
     HOMEBREW_NO_ENV_HINTS = "1";
@@ -32,7 +31,6 @@
     LSCOLORS = "exfxcxdxbxegedabagacad";
     NIX_PATH = "nixpkgs=${pkgs.path}";
     PYTHONIOENCODING = "UTF-8";
-    SSH_KEY_PATH = "$HOME/.ssh/rsa_id";
     SHELL = "${pkgs.zsh}/bin/zsh";
     VIRTUAL_ENV_DISABLE_PROMPT = "1";
     VISUAL = "nvim";
@@ -44,9 +42,7 @@
     tf = "terraform";
     bu = "brew update && brew upgrade";
     ls = "eza";
-    exa = "eza";
     m = "p python manage.py";
-    nix-cleanup = "nix-collect-garbage --delete-old";
     p = "pdm run";
     psg = "ps auxwww | rg";
     scratch = "nvim ~/scratch.txt";

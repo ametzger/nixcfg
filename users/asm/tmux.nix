@@ -84,7 +84,7 @@
       # bind-key ">" swap-window -t +1
 
       # Emacs-ier copy/paste
-      bind-key -T copy-mode M-w send-keys -X copy-pipe-and-cancel "${if pkgs.stdenv.hostPlatform.isDarwin then "reattach-to-user-namespace pbcopy" else "${pkgs.wl-clipboard}/bin/wl-copy"}"
+      bind-key -T copy-mode M-w send-keys -X copy-pipe-and-cancel "${if pkgs.stdenv.hostPlatform.isDarwin then "pbcopy" else "${pkgs.wl-clipboard}/bin/wl-copy"}"
       bind-key -T copy-mode C-g send-keys -X cancel
 
       # True color, OSC 52 clipboard, OSC 8 hyperlinks, CSI u keys (shift-enter et al)

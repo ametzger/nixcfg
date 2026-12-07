@@ -50,9 +50,6 @@
 
           # do not highlight pasted text
           zle_highlight+=(paste:none)
-
-          ## mise
-          eval "$(${pkgs.mise}/bin/mise activate zsh)"
         '')
     ];
 

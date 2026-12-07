@@ -490,15 +490,9 @@ in
         '';
       };
 
-      all-the-icons = {
+      nerd-icons-dired = {
         enable = true;
-        extraConfig = ":if (display-graphic-p)";
-      };
-
-      all-the-icons-dired = {
-        enable = true;
-        after = [ "all-the-icons" ];
-        hook = [ "(dired-mode . all-the-icons-dired-mode)" ];
+        hook = [ "(dired-mode . nerd-icons-dired-mode)" ];
       };
 
       nerd-icons = {
@@ -1114,7 +1108,6 @@ in
         init = ''
           (setq lsp-keymap-prefix "C-c l"
                 lsp-enable-file-watchers nil
-                lsp-terraform-server (expand-file-name "~/.nix-profile/bin/terraform-lsp")
                 lsp-disabled-clients '(tfls semgrep-ls ruff)
                 lsp-nix-nil-server-path (expand-file-name "~/.nix-profile/bin/nil")
                 lsp-elixir-server-command (list (expand-file-name "~/.nix-profile/bin/elixir-ls"))
@@ -1505,10 +1498,6 @@ in
 
     postlude = ''
       ;; Custom utility functions
-      (defun asm/open-init-file ()
-        (interactive)
-        (find-file (expand-file-name "~/proj/emacs.d/init.el")))
-
       (defun asm/empty-buffer ()
         (interactive)
         (command-execute 'asm/split-window-horizontally)
@@ -1588,7 +1577,6 @@ in
          ("b"   asm/empty-buffer                 "empty buffer")
          ("e"   flycheck-list-errors             "list errors")
          ("f"   asm/yank-filename                "yank filename")
-         ("i"   asm/open-init-file               "open init")
          ("l"   counsel-bookmark                 "bookmarks")
          ("n"   ein:login                        "EIN")
          ("o"   asm/org-open-file                "find org file")

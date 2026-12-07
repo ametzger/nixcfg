@@ -42,7 +42,6 @@ in
     isort
     jq
     just
-    mise
     mtr
     nil
     nixpkgs-fmt
@@ -66,7 +65,6 @@ in
     socat
     sops
     terraform-ls
-    terraform-lsp
     tflint
     tokei
     tree
@@ -75,9 +73,7 @@ in
     wrk
     xmlsec
     zlib
-  ] ++ (lib.optionals (pkgs.stdenv.hostPlatform.isDarwin) [
-    reattach-to-user-namespace
-  ]) ++ (lib.optionals (pkgs.stdenv.hostPlatform.isDarwin && pkgs.stdenv.hostPlatform.isAarch64) [
+  ] ++ (lib.optionals (pkgs.stdenv.hostPlatform.isDarwin && pkgs.stdenv.hostPlatform.isAarch64) [
     displayplacer
     pkgs.tart
   ]);
@@ -115,6 +111,11 @@ in
         GOPATH = "${config.home.homeDirectory}/proj/go";
         GOBIN = "${config.home.homeDirectory}/proj/go/bin";
       };
+    };
+
+    mise = {
+      enable = true;
+      globalConfig = builtins.fromTOML (builtins.readFile ./etc/mise-config.toml);
     };
 
     jujutsu = {

@@ -29,7 +29,6 @@ in
   home.file.".pylintrc".source = ./etc/pylintrc;
   home.file.".ripgreprc".source = ./etc/ripgreprc;
   home.file.".spacemacs".source = ./etc/spacemacs;
-  home.file.".config/mise/config.toml".source = ./etc/mise-config.toml;
   home.file."${appSupport}/pdm/config.toml".source = ./etc/pdm.toml;
   home.file."${appSupport}/qmk/qmk.ini".source = ./etc/qmk.ini;
 }
