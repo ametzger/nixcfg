@@ -36,5 +36,14 @@ in
     # tmux downgrades Claude Code to 256 colors unless told the outer terminal is true color
     home.sessionVariables.CLAUDE_CODE_TMUX_TRUECOLOR = "1";
     home.file.".claude/CLAUDE.md".source = cfg.globalInstructions;
+
+    # bootstrap the self-updating native install; it manages itself afterwards
+    home.activation.claudeInstall = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -x "$HOME/.local/bin/claude" ]; then
+        PATH="${lib.makeBinPath (with pkgs; [ curl coreutils gnugrep gnused perl ])}:$PATH" \
+          run ${pkgs.bash}/bin/bash -c 'curl -fsSL https://claude.ai/install.sh | bash' \
+          || warnEcho "Claude Code install failed; rerun activation to retry"
+      fi
+    '';
   };
 }
