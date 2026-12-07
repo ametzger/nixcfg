@@ -3,9 +3,6 @@
 , config
 , ...
 }:
-let
-  concatSessionList = builtins.concatStringsSep ":";
-in
 {
   home.sessionPath =
     [
@@ -39,10 +36,7 @@ in
     LANG = "en_US.UTF-8";
     LESS = "-R";
     LSCOLORS = "exfxcxdxbxegedabagacad";
-    NIX_PATH = concatSessionList [
-      "${config.home.homeDirectory}/.nix-defexpr/channels"
-      "/nix/var/nix/profiles/per-user/root/channels"
-    ];
+    NIX_PATH = "nixpkgs=${pkgs.path}";
     PYTHONIOENCODING = "UTF-8";
     SSH_KEY_PATH = "$HOME/.ssh/rsa_id";
     SHELL = "${pkgs.zsh}/bin/zsh";
