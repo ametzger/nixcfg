@@ -20,6 +20,10 @@ From a fresh macOS install:
    ```
    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
    ```
+   Then trust the user (Determinate Nix owns `/etc/nix/nix.conf`; customizations go in `nix.custom.conf`):
+   ```
+   echo 'trusted-users = root asm' | sudo tee -a /etc/nix/nix.custom.conf && sudo launchctl kickstart -k system/systems.determinate.nix-daemon
+   ```
 5. Install `brew`: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 6. Clone repo: `mkdir -p ~/proj; nix run nixpkgs#git -- clone git@github.com:ametzger/nixcfg.git ~/proj/nixcfg`
 7. Install macos stuff: `cd ~/proj/nixcfg; brew bundle install`

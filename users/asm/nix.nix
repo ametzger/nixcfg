@@ -5,7 +5,7 @@ in
 {
   # Written directly (rather than via home-manager's `nix.settings`) to avoid
   # pulling a second nixpkgs `nix` package alongside the Determinate install.
-  # `asm` is a trusted user (see /etc/nix/nix.conf), so these user-level
+  # `asm` is a trusted user (see /etc/nix/nix.custom.conf), so these user-level
   # substituters are honoured by the daemon. nix-community serves prebuilt
   # community artifacts (incl. emacs-overlay builds) that cache.nixos.org lacks.
   # home.file.".config/nix/nix.conf" = {

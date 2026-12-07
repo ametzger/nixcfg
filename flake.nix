@@ -1,10 +1,6 @@
 {
   description = "asm nix configuration";
 
-  nixConfig = {
-    experimental-features = [ "nix-command" "flakes" ];
-  };
-
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     # Pinned to avoid emacs rebuild cost - `just update-emacs` to bump
