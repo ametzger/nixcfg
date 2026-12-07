@@ -6,20 +6,14 @@
 {
   home.sessionPath =
     [
-      "${config.home.homeDirectory}/.cargo/bin"
-      "${config.home.homeDirectory}/.local/bin"
-      "${config.home.homeDirectory}/proj/go/bin"
+      "${config.home.homeDirectory}/bin"
       "${config.home.homeDirectory}/.nix-profile/bin"
-      "/usr/local/bin"
-      "/usr/local/sbin"
       "/nix/var/nix/profiles/default/bin"
-      "/usr/bin"
-      "/usr/sbin"
-      "/bin"
-      "/sbin"
+      "${config.home.homeDirectory}/.local/bin"
+      "${config.home.homeDirectory}/.cargo/bin"
+      "${config.home.homeDirectory}/proj/go/bin"
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-      "/run/current-system/sw/bin"
       "/opt/homebrew/bin"
     ];
 

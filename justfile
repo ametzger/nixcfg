@@ -61,6 +61,13 @@ update-all:
     nix flake update
 
 # clean up nix store
+[macos]
+gc:
+    home-manager expire-generations "-7 days"
+    sudo nix store gc --debug
+
+# clean up nix store
+[linux]
 gc:
     sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d
     sudo nix store gc --debug

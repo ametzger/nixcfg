@@ -3,8 +3,6 @@
 
 hostname = `scutil --get LocalHostName`.strip
 
-tap "homebrew/bundle"
-
 brew "mas"
 
 tap "d12frosted/emacs-plus"
@@ -21,6 +19,7 @@ cask "fantastical"
 cask "firefox"
 cask "ghostty"
 cask "google-chrome"
+cask "iterm2"
 cask "omnifocus"
 cask "pycharm"
 cask "rectangle"

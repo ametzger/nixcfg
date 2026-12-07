@@ -120,7 +120,7 @@
       };
 
       # export this so that `nix run` can use this flake as a registry for stability with HM packages
-      packages = pkgs;
+      legacyPackages = pkgs;
 
       devShells = forAllSystems (
         system:
