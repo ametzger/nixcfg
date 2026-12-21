@@ -81,6 +81,10 @@ tune-store:
     -sudo mdutil -i off -d /nix
     tmutil isexcluded /nix
     -mdutil -s /nix
+    # Spotlight skips directories named *.noindex; ~/.cache/nix is a multi-GB git store rewritten on every eval
+    if [ ! -L ~/.cache/nix ]; then mkdir -p ~/.cache && if [ -d ~/.cache/nix ]; then mv ~/.cache/nix ~/.cache/nix.noindex; else mkdir -p ~/.cache/nix.noindex; fi && ln -s nix.noindex ~/.cache/nix; fi
+    tmutil addexclusion ~/.cache/nix.noindex
+    tmutil isexcluded ~/.cache/nix.noindex
 
 # format files
 fmt:
