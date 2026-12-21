@@ -5,38 +5,29 @@ hostname = `scutil --get LocalHostName`.strip
 
 brew "mas"
 
-tap "d12frosted/emacs-plus"
-brew "d12frosted/emacs-plus/emacs-plus@30", args: ["with-modern-alecive-flatwoken-icon"]
-
 cask "1password"
 cask "1password-cli"
-cask "alacritty"
 cask "alfred"
-cask "appcleaner"
 cask "claude"
 cask "datagrip"
 cask "fantastical"
 cask "firefox"
 cask "ghostty"
 cask "google-chrome"
-cask "iterm2"
-cask "omnifocus"
-cask "pycharm"
 cask "rectangle"
 cask "slack"
 cask "spotify"
 
 mas "1Password for Safari", id: 1569813296
 
-if hostname == "asm-mbp-14"
+case hostname
+when "asm-mbp-14", "asm-mbp-16"
   cask "linear"
-  cask "zoom"
-end
-
-if hostname == "asm-mba-13"
+when "asm-mba-13"
   cask "brave-browser"
   cask "docker-desktop"
   cask "dropbox"
+  cask "omnifocus"
 
   mas "Day One", id: 1055511498
   mas "Drafts", id: 1435957248

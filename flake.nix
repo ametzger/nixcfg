@@ -106,6 +106,7 @@
 
       homeConfigurations = {
         "asm-mbp-14" = home-manager.lib.homeManagerConfiguration (mkHomeConfiguration "asm-mbp-14" "aarch64-darwin");
+        "asm-mbp-16" = home-manager.lib.homeManagerConfiguration (mkHomeConfiguration "asm-mbp-16" "aarch64-darwin");
         "asm-mba-13" = home-manager.lib.homeManagerConfiguration (mkHomeConfiguration "asm-mba-13" "aarch64-darwin");
       };
 
