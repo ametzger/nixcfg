@@ -86,6 +86,19 @@ tune-store:
     tmutil addexclusion ~/.cache/nix.noindex
     tmutil isexcluded ~/.cache/nix.noindex
 
+# turn off sounds for every app's macOS notifications (idempotent; rerun after installing new apps)
+[macos]
+mute-notifications:
+    #!/usr/bin/env python3
+    import os, plistlib, subprocess
+    domain = os.path.expanduser("~/Library/Group Containers/group.com.apple.usernoted/Library/Preferences/group.com.apple.usernoted")
+    prefs = plistlib.loads(subprocess.check_output(["defaults", "export", domain, "-"]))
+    for app in prefs["apps"]:
+        app["flags"] = app.get("flags", 0) & ~4  # undocumented "play sound" bit
+    prefs["play_forwarded_notifications_sounds"] = False
+    subprocess.run(["defaults", "import", domain, "-"], input=plistlib.dumps(prefs), check=True)
+    subprocess.run(["killall", "usernoted", "NotificationCenter"])
+
 # format files
 fmt:
     nix fmt
