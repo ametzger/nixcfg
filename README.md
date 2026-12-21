@@ -29,3 +29,5 @@ From a fresh macOS install:
 7. Install macos stuff: `cd ~/proj/nixcfg; brew bundle install`
 8. Add line to `flake.nix` for the new hostname, so `homeConfigurations."$NEW_HOSTNAME"` exists
 9. Setup home-manager and activate the profile: `nix run nixpkgs#just -- switch`
+10. Keep Spotlight, Time Machine and fseventsd off the Nix store: `just tune-store` (needs `sudo`)
+11. Let Ghostty's global quick terminal binding (`opt+space`) work when it isn't focused: in System Settings → Privacy & Security → System & App Protection Override, click `+`, add Ghostty with access to all apps, then relaunch it
