@@ -24,19 +24,22 @@
           with plugins; [
             tree-sitter-dockerfile
             tree-sitter-elixir
+            tree-sitter-go
             tree-sitter-html
             tree-sitter-hcl
+            tree-sitter-javascript
+            tree-sitter-just
             tree-sitter-json
             tree-sitter-lua
             tree-sitter-nix
             tree-sitter-python
             tree-sitter-rust
+            tree-sitter-terraform
             tree-sitter-toml
             tree-sitter-yaml
+            tree-sitter-zig
           ]
       ))
-      nvim-treesitter-parsers.terraform
-      nvim-treesitter-parsers.just
       plenary-nvim
       popup-nvim
       scretch-nvim
