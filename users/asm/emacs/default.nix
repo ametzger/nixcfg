@@ -64,6 +64,7 @@ in
     prelude = ''
       ;; Set up fonts early
       (let* ((font-candidates '("Go Mono"
+                                "GoMono Nerd Font Mono"
                                 "Operator Mono"
                                 "SF Mono"
                                 "IBM Plex Mono Medium"
