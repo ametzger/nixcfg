@@ -99,6 +99,12 @@ mute-notifications:
     subprocess.run(["defaults", "import", domain, "-"], input=plistlib.dumps(prefs), check=True)
     subprocess.run(["killall", "usernoted", "NotificationCenter"])
 
+# restart the colima VM under launchd (stops running containers)
+[macos]
+restart-colima:
+    colima stop
+    launchctl kickstart -k gui/$(id -u)/org.nix-community.home.colima-default
+
 # format files
 fmt:
     nix fmt

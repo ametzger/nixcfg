@@ -11,6 +11,8 @@
     };
   };
 
+  services.colima.enable = true;
+
   home.packages = with pkgs; [
     infracost
     rabbitmq-server

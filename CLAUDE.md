@@ -42,6 +42,7 @@ All commands are managed through `just` (see `justfile`):
 - **Clean up**: `just gc` - Garbage collects old profiles and store paths (7+ days old)
 - **Tune Nix store volume (macOS)**: `just tune-store` - Disables fseventsd logging, Time Machine and Spotlight on `/nix`, and moves `~/.cache/nix` to a Spotlight-ignored, Time Machine-excluded `~/.cache/nix.noindex` (needs `sudo`; idempotent)
 - **Mute notification sounds (macOS)**: `just mute-notifications` - Turns off sounds for every app's notifications (idempotent; rerun after installing new apps)
+- **Restart colima (macOS)**: `just restart-colima` - Restarts the colima VM under launchd (stops running containers; needs `services.colima.enable`)
 - **Format code**: `just fmt` - Formats Nix files using `nix fmt` (nixpkgs-fmt)
 - **Debug build**: `just debug` - Builds with `--show-trace --verbose`
 - **Clean artifacts**: `just clean` - Removes `result` symlink
