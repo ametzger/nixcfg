@@ -763,6 +763,7 @@ in
         enable = true;
         diminish = [ "company-mode" ];
         config = ''
+          (require 'company-childframe)
           (setq company-idle-delay 0.2
                 company-show-numbers t
                 company-tooltip-limit 10
